@@ -1,24 +1,24 @@
 % Abstract
 \ReaderSymbol{paper-start}{s}
   {Smaller capacity}{Positive integer}
-  {The first resource has capacity $s$, with $s\le r$.}
-  {A grid of capacities $(s,r)$ has $s+1$ load columns.}
-  {eq:reading}
+  {The capacity of the first resource, and the smaller of the two capacities, so $1\le s\le r$.}
+  {}
+  {sec:1}
 \ReaderSymbol{paper-start}{q}
   {Reward precision}{Positive integer}
-  {The reward grid starts at one and advances in steps of $1/q$.}
-  {Integer rewards correspond to $q=1$.}
-  {thm:precision}
+  {The integer $q\ge1$ that fixes the permitted rewards, which are $1+j/q$ for integers $j\ge0$. For $q=1$ they are the positive integers.}
+  {}
+  {sec:1}
 \ReaderSymbol{paper-start}{j}
   {Reward index}{Nonnegative integer}
-  {The permitted reward is $1+j/q$.}
-  {The index may vary between options.}
-  {thm:precision}
+  {An integer $j\ge0$ that gives the permitted reward $1+j/q$.}
+  {}
+  {sec:1}
 \ReaderSymbol{paper-start}{n}
   {Square scale}{Positive integer}
-  {Each resource has capacity $n^2$ in the separation example.}
-  {The abstract takes $q=n$.}
-  {thm:precision}
+  {In the example, an integer $n\ge2$. Each resource has capacity $n^2$, and the reward precision is $q=n$.}
+  {}
+  {sec:1}
 
 % Model
 \ReaderUse{sec:1}{paper-start}{s}
@@ -26,100 +26,100 @@
 \ReaderUse{sec:1}{paper-start}{j}
 \ReaderSymbol{sec:1}{r}
   {Larger capacity}{Positive integer}
-  {The second resource has capacity $r$.}
-  {The ordering $s\le r$ fixes which coordinate is horizontal.}
-  {eq:reading}
+  {The capacity of the second resource, and the larger of the two capacities, so $1\le s\le r$.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{B}
   {Capacity vector}{Integer pair}
-  {The two capacities are $B=(s,r)$.}
-  {Inequalities between vectors compare the two coordinates separately.}
-  {eq:reading}
+  {The pair $B=(s,r)$ of capacities. Budgets and loads are the integer pairs between $0$ and $B$ in the componentwise order.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{V}
   {Completion table}{Binary function}
-  {The value $V(x)$ says whether the budget $x$ suffices to finish.}
-  {It is nondecreasing in each coordinate and $V(0)=0$.}
-  {eq:reading}
+  {The unknown function $V\colon[0,B]\to\{0,1\}$. It is one when the budget suffices to finish the task. It is nondecreasing and $V(0)=0$.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{F}
   {Success in load coordinates}{Binary function}
-  {A load $z$ leaves the budget $B-z$, so $F(z)=V(B-z)$.}
-  {Increasing a load cannot change failure to success.}
+  {The table written in loads, $F(z)=V(B-z)$. It is nonincreasing and $F(B)=0$. The load $z$ succeeds when $F(z)=1$.}
+  {}
   {sec:1}
 \ReaderSymbol{sec:1}{T}
-  {List prefix}{Ordered sequence of jobs}
-  {The observer can append jobs but cannot alter earlier menus.}
-  {Every reading uses a fresh optimum over this prefix.}
-  {eq:reading}
+  {List or prefix}{Ordered sequence of jobs}
+  {A list of jobs in the order in which they were appended, or a prefix of such a list. Past jobs cannot change.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{g_T}
   {Outside optimum}{Reward function}
-  {The greatest total reward obtainable from prefix $T$ within a given load bound.}
-  {Each job contributes at most one option. The completion bonus is excluded.}
-  {eq:reading}
+  {For a load bound $b$, the maximum total reward of the jobs in $T$ over selections of total load at most $b$ with at most one option per job. The reward for finishing the task is not included.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{R_T}
   {Prefix reading}{Scalar observation}
-  {The reading maximizes outside reward plus the completion bonus over all feasible selections.}
-  {The observer sees the total without learning the maximizing selection.}
+  {The exact number that the observer sees, $R_T(V)=\max_{0\le x\le B}\{V(x)+g_T(B-x)\}$.}
+  {}
   {eq:reading}
 \ReaderSymbol{sec:1}{p_T}
   {Price of reserving resources}{Function of a budget}
-  {Reserving $x$ for completion costs $g_T(B)-g_T(B-x)$ in outside reward.}
-  {This price can depend nonlinearly on $x$.}
+  {The outside reward lost by reserving the budget $x$ for the task, $p_T(x)=g_T(B)-g_T(B-x)$.}
+  {}
   {sec:1}
 \ReaderSymbol{sec:1}{x}
-  {Completion budget}{Resource amount}
-  {In $V(x,y)$ this is the first budget coordinate. In the maximum $x$ denotes the entire budget pair.}
-  {Reserving the pair $x$ leaves $B-x$ for the jobs.}
-  {eq:reading}
+  {Completion budget}{Integer pair or integer}
+  {In the maxima, the pair of amounts of the two resources reserved for the task, with $0\le x\le B$. In $V(x,y)$ it is only the first amount.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{y}
   {Second budget coordinate}{Integer}
-  {In the two-resource example $y$ gives the second amount available for completion.}
-  {Each coordinate in this example ranges from zero to two.}
+  {The amount of the second resource in the budget $(x,y)$.}
+  {}
   {sec:1}
 \ReaderSymbol{sec:1}{b}
   {Outside budget}{Integer pair}
-  {The function $g_T(b)$ permits the outside jobs to use up to $b$.}
-  {The half-capacity denoted by $b$ in the theorem is a scalar.}
-  {eq:reading}
+  {The bound on the total load of the jobs in $g_T(b)$, an integer pair. In the theorem on reward precision the same letter stands for $\lfloor r/2\rfloor$.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{z}
   {Outside load}{Integer pair}
-  {The chosen job options consume $z$.}
-  {This leaves $B-z$ for completion.}
+  {The total load of a selection of job options, an integer pair between $0$ and $B$. It leaves the budget $B-z$ for the task.}
+  {}
   {sec:1}
 \ReaderSymbol{sec:1}{A_q}
-  {Adaptive list cost}{Worst-case minimum}
-  {Minimize the maximum number of fresh lists over deterministic strategies identifying every admissible table.}
-  {The next append may depend on previous answers.}
-  {thm:precision}
+  {Adaptive list cost}{Positive integer}
+  {The minimum, over deterministic adaptive strategies that identify every table, of the largest number of lists opened on any table. Rewards are $1+j/q$ with integers $j\ge0$. It depends also on $s$ and $r$.}
+  {}
+  {sec:1}
 \ReaderAlias{sec:1}{A_q}{A_1,A_2}
 \ReaderSymbol{sec:1}{D_q}
-  {Fixed list cost}{Minimum number of lists}
-  {All lists must be specified before receiving any answers and together identify every admissible table.}
-  {Several prefix readings on one list still cost one list.}
-  {thm:precision}
+  {Fixed list cost}{Positive integer}
+  {The minimum number of lists in a design that is specified completely in advance and identifies every table. Rewards are $1+j/q$ with integers $j\ge0$. It depends also on $s$ and $r$.}
+  {}
+  {sec:1}
 \ReaderAlias{sec:1}{D_q}{D_1,D_2}
 \ReaderSymbol{sec:1}{L}
   {Rounded cost parameter}{Nonnegative integer}
-  {Round $s/(q(q+1))$ to the nearest integer, rounding halves up.}
-  {The adaptive cost lies between $L+1$ and $L+3$.}
+  {The number $L=\lfloor s/(q(q+1))+1/2\rfloor$.}
+  {}
   {thm:precision}
 \ReaderSymbol{sec:1}{a}
   {Horizontal half-capacity}{Integer}
-  {The fixed lower bound uses $a=\lfloor s/2\rfloor$.}
-  {Two loads in the half box fit together.}
+  {The number $a=\lfloor s/2\rfloor$.}
+  {}
   {thm:precision}
 \ReaderSymbol{sec:1}{n}
   {Square scale}{Positive integer}
-  {The example uses equal capacities $s=r=n^2$.}
-  {For $q=n\ge2$, four adaptive lists suffice.}
-  {thm:precision}
+  {In the example, the integer $n\ge2$ with $s=r=n^2$ and $q=n$.}
+  {}
+  {sec:1}
 \ReaderSymbol{sec:1}{\rho}
-  {Reward floor}{Positive threshold}
-  {All menu rewards in the last regime are at least $\rho$.}
-  {For any fixed $0<\rho<1$ a single list suffices.}
+  {Reward floor}{Real number}
+  {A fixed lower bound, $0<\rho<1$, for the rational rewards in the last row of the table.}
+  {}
   {thm:lists}
 \ReaderSymbol{thm:precision}{b}
   {Vertical half-capacity}{Integer}
-  {The fixed lower bound uses $b=\lfloor r/2\rfloor$.}
-  {The half box contains $(a+1)(b+1)-1$ nonzero loads.}
+  {The number $b=\lfloor r/2\rfloor$.}
+  {}
   {thm:precision}
 
 % Fixed lower bound
@@ -130,52 +130,48 @@
 \ReaderUse{sec:fixed}{sec:1}{T}
 \ReaderUse{sec:fixed}{sec:1}{g_T}
 \ReaderUse{sec:fixed}{sec:1}{a}
-\ReaderSymbol{sec:fixed}{D_q}
-  {Fixed list cost}{Minimum number of lists}
-  {A fixed design needs a witness for every target load except $B$.}
-  {The bound counts how many targets each list can cover.}
-  {thm:precision}
 \ReaderUse{sec:fixed}{thm:precision}{b}
 \ReaderSymbol{sec:fixed}{l}
   {Target load}{Integer pair}
-  {The two load tables differ only at $l$. A witness is a prefix with different readings on the two tables.}
-  {The full load $B$ is excluded since $F(B)=0$ is known.}
-  {eq:witness}
+  {Any load in $[0,B]$ other than $B$. In the paragraph on supports, $l$ and $u$ are any two loads with $l+u\le B$.}
+  {}
+  {sec:fixed}
 \ReaderSymbol{sec:fixed}{z}
   {Competing load}{Integer pair}
-  {A competitor with $z\not\ge l$ falls short of $l$ in at least one coordinate.}
-  {The witness must strictly rank $l$ above each such competitor in outside reward.}
+  {Any load that is not at least $l$ in both coordinates, written $z\not\ge l$.}
+  {}
   {eq:witness}
 \ReaderSymbol{sec:fixed}{P}
   {Earlier selection}{Set of job choices}
-  {The jobs selected at $T$ have total load at most $l$.}
-  {Their support is contained in the later support under the stated reward and capacity conditions.}
+  {A choice of options from different jobs of the prefix $T$, with total load at most $l$.}
+  {}
   {sec:fixed}
 \ReaderSymbol{sec:fixed}{Q}
   {Later selection}{Set of job choices}
-  {The selection at $U$ has load at most $u$ and outside reward strictly above $g_U(B)-1$.}
-  {It may change the options taken on shared jobs.}
+  {A choice of options from different jobs of the prefix $U$, with total load at most $u$. The observation assumes that its outside reward exceeds $g_U(B)-1$.}
+  {}
   {sec:fixed}
 \ReaderSymbol{sec:fixed}{U}
   {Later prefix}{Ordered sequence of jobs}
-  {All options available at $T$ remain available at $U$.}
-  {The prefixes belong to the same list.}
+  {A prefix of the same list as $T$ that contains $T$, written $T\subseteq U$.}
+  {}
   {sec:fixed}
 \ReaderSymbol{sec:fixed}{u}
   {Second load bound}{Integer pair}
-  {The later selection fits within $u$.}
-  {The support comparison requires $l+u\le B$.}
+  {A load that bounds the selection $Q$, with $l+u\le B$.}
+  {}
   {sec:fixed}
 \ReaderSymbol{sec:fixed}{g_U}
   {Later outside optimum}{Reward function}
-  {This is the maximum outside reward at prefix $U$ for the stated load bound.}
-  {The support comparison uses the optimum at full capacity.}
+  {The maximum outside reward at the prefix $U$ for a given load bound, as for $g_T$.}
+  {}
   {sec:fixed}
 \ReaderSymbol{sec:fixed}{W}
   {Best reward on a support}{Scalar}
-  {Maximize outside reward under $B$ using exactly the specified jobs.}
-  {The chosen witness rewards on that support lie in $(W-1,W]$.}
+  {For a fixed support, the maximum outside reward of a selection of load at most $B$ that uses exactly these jobs.}
+  {}
   {sec:fixed}
+\ReaderUse{sec:fixed}{sec:1}{D_q}
 
 % Adaptive lower bound
 \ReaderUse{sec:3}{paper-start}{s}
@@ -188,105 +184,106 @@
 \ReaderUse{sec:3}{sec:fixed}{U}
 \ReaderSymbol{sec:3}{x}
   {Budget}{Integer pair}
-  {The budget has total size $x_1+x_2$.}
-  {The threshold table tests this sum.}
-  {lem:run}
+  {A budget in $[0,B]$ with coordinates $x_1,x_2$.}
+  {}
+  {sec:3}
 \ReaderAlias{sec:3}{x}{x_1,x_2}
 \ReaderSymbol{sec:3}{m}
   {Diagonal index}{Positive integer}
-  {Loads on the chosen diagonal have coordinate sum $m$.}
-  {The run lemma allows $1\le m\le s$.}
-  {lem:run}
+  {An integer with $1\le m\le s$, the coordinate sum of the loads in $L_m$. The proof that two lists are necessary takes $m=1$. The general lower bound takes $m=d+q-1$ when $d>0$.}
+  {}
+  {sec:3}
 \ReaderSymbol{sec:3}{L_m}
-  {Load diagonal}{Antichain}
-  {The $m+1$ loads $(t,m-t)$ correspond to the minimal positive budgets of the threshold table.}
-  {No two distinct loads on this diagonal dominate each other.}
-  {lem:run}
+  {Load diagonal}{Set of loads}
+  {The set $\{(t,m-t):0\le t\le m\}$ of the $m+1$ loads with coordinate sum $m$.}
+  {}
+  {sec:3}
 \ReaderSymbol{sec:3}{t}
   {Horizontal coordinate}{Integer}
-  {The diagonal load is $(t,m-t)$.}
-  {Here $0\le t\le m$.}
-  {lem:run}
+  {The first coordinate of the load $(t,m-t)$, an integer with $0\le t\le m$.}
+  {}
+  {sec:3}
 \ReaderSymbol{sec:3}{A}
   {Threshold table}{Binary function}
-  {The table is one precisely when the budget sum is at least $s+r-m$.}
-  {The lower bound follows a single run on this input.}
-  {lem:run}
+  {The table in budget coordinates that is one at $x$ exactly when $|x|\ge s+r-m$.}
+  {}
+  {sec:3}
 \ReaderSymbol{sec:3}{A_l}
   {Single deletion}{Binary function}
-  {This table agrees with $A$ except that the minimal positive cell $B-l$ is set to zero.}
-  {Its empty reading agrees with that of $A$.}
-  {lem:run}
+  {For $l\in L_m$, the table that agrees with $A$ except at the budget $B-l$, where it is zero.}
+  {}
+  {sec:3}
 \ReaderSymbol{sec:3}{l}
-  {Served load}{Diagonal point}
-  {A prefix serves $l$ if it satisfies both strict inequalities in the gap condition.}
-  {Every load on the diagonal must be served along the run on $A$.}
+  {Served load}{Integer pair}
+  {A load in $L_m$. A prefix $T$ serves $l$ when $1+g_T(l)>g_T(B)$ and $g_T(l)>g_T(u)$ for every other $u\in L_m$. With an index, $l_0,\ldots,l_q$ are distinct loads served in this order on one list.}
+  {}
   {eq:gap}
 \ReaderAlias{sec:3}{l}{l_i,l_0,l_q,l_{i+1}}
 \ReaderSymbol{sec:3}{u}
   {Competing diagonal load}{Integer pair}
-  {The target must strictly outrank each other load $u$ on the diagonal.}
-  {The comparison is at the same prefix.}
+  {Any load in $L_m$ other than $l$.}
+  {}
   {eq:gap}
 \ReaderSymbol{sec:3}{e_1}
   {First unit load}{Integer pair}
-  {This load consumes one unit horizontally and none vertically.}
-  {The axes argument may interchange coordinates.}
+  {The load $(1,0)$.}
+  {}
   {lem:axes}
 \ReaderSymbol{sec:3}{e_2}
   {Second unit load}{Integer pair}
-  {This load consumes one unit vertically and none horizontally.}
-  {The two unit loads fit together.}
-  {lem:axes}
-\ReaderSymbol{sec:3}{g_U}
-  {Later outside optimum}{Reward function}
-  {Maximize outside reward at the prefix serving the second unit load.}
-  {The two unit loads must now be ranked in the reverse order.}
+  {The load $(0,1)$.}
+  {}
   {lem:axes}
 \ReaderSymbol{sec:3}{d}
   {Packing offset}{Nonnegative integer}
-  {Choose the least $d$ for which the consecutive integers from $d$ to $d+q$ sum to more than $s$.}
-  {Then $L=\lceil d/q\rceil$.}
+  {The least nonnegative integer for which $d+(d+1)+\cdots+(d+q)>s$.}
+  {}
   {eq:offset}
 \ReaderSymbol{sec:3}{k}
   {Multiple index}{Nonnegative integer}
-  {Consider offsets of the form $kq$.}
-  {The smallest index satisfying the packing inequality is $L$.}
+  {A nonnegative integer. The least $k$ with $(q+1)kq+q(q+1)/2>s$ is $\lceil d/q\rceil=L$.}
+  {}
   {eq:offset}
 \ReaderSymbol{sec:3}{T_i}
   {Service prefix}{List prefix}
-  {The prefix $T_i$ serves load $l_i$ in the hypothetical sequence of $q+1$ services.}
-  {Strict ranking forces different service times.}
-  {eq:gap}
+  {The prefix of the list that serves the load $l_i$, for $0\le i\le q$. The prefixes increase with $i$.}
+  {}
+  {sec:3}
 \ReaderAlias{sec:3}{T_i}{T_0,T_q}
 \ReaderSymbol{sec:3}{i}
   {Service index}{Integer}
-  {Index the selected prefixes in increasing order from zero to $q$.}
-  {Each prefix serves a different load.}
+  {The position, from $0$ to $q$, in the sequence of loads served by one list.}
+  {}
   {sec:3}
 \ReaderSymbol{sec:3}{P_i}
   {Service selection}{Set of job choices}
-  {This selection earns the outside optimum within $l_i$ at $T_i$.}
-  {Its job support is $S_i$.}
+  {A selection at the prefix $T_i$ with load at most $l_i$ and the maximum outside reward $g_{T_i}(l_i)$.}
+  {}
   {sec:3}
 \ReaderAlias{sec:3}{P_i}{P_{i+1}}
 \ReaderSymbol{sec:3}{S_i}
   {Service support}{Set of jobs}
-  {These are the jobs used by $P_i$, ignoring which options were chosen.}
-  {The supports are nested in prefix order.}
+  {The set of jobs used by the selection $P_i$.}
+  {}
   {sec:3}
 \ReaderAlias{sec:3}{S_i}{S_0,S_q,S_{i+1}}
 \ReaderSymbol{sec:3}{v_i}
   {Service reward}{Scalar}
-  {The chosen selection earns $v_i=g_{T_i}(l_i)$.}
-  {The loss of at least $1/q$ on the old support accumulates over successive services.}
+  {The outside reward $v_i=g_{T_i}(l_i)$ of the selection $P_i$.}
+  {}
   {sec:3}
 \ReaderAlias{sec:3}{v_i}{v_0,v_q,v_{i+1}}
 \ReaderSymbol{sec:3}{g_{T_i}}
   {Service-prefix optimum}{Reward function}
-  {This is the outside optimum for the bound supplied at prefix $T_i$.}
-  {The proof compares the current target with the next one.}
-  {eq:gap}
+  {The maximum outside reward at the prefix $T_i$ for a given load bound.}
+  {}
+  {sec:3}
+\ReaderSymbol{sec:3}{|x|}
+  {Coordinate sum}{Nonnegative integer}
+  {The sum $x_1+x_2$ of the two coordinates of $x$.}
+  {}
+  {sec:3}
+\ReaderUse{sec:3}{sec:fixed}{g_U}
 
 % Column packing
 \ReaderUse{sec:4}{paper-start}{s}
@@ -298,75 +295,70 @@
 \ReaderUse{sec:4}{sec:1}{F}
 \ReaderUse{sec:4}{sec:1}{r}
 \ReaderSymbol{sec:4}{l}
-  {Load or block endpoint}{Context-dependent parameter}
-  {The probe identity uses $l$ for the common optimal load. In the block construction it is the leftmost column.}
-  {The menu reward depends on the displacement $x-l$.}
+  {Load or block endpoint}{Integer pair or column index}
+  {Before the lemma, the common load of all outside optima at capacity $B$. From the lemma on, the first column of a block of columns.}
+  {}
   {sec:4}
-\ReaderSymbol{sec:4}{x-l}
-  {Column displacement}{Nonnegative integer}
-  {Count columns from the left endpoint $l$ of the block.}
-  {This displacement divided by $q$ is the reward increment.}
-  {lem:row}
 \ReaderSymbol{sec:4}{z}
   {Option load}{Integer pair}
-  {The notation $z:w$ offers reward $w$ for load $z$.}
-  {An option must use some resource.}
+  {The load of an option written $z:w$, an integer pair other than zero.}
+  {}
   {sec:4}
 \ReaderSymbol{sec:4}{w}
   {Option reward}{Positive number}
-  {The reward for taking the option $z:w$ is $w$.}
-  {Skipping the job earns zero.}
+  {The reward of an option written $z:w$.}
+  {}
   {sec:4}
 \ReaderSymbol{sec:4}{y}
   {Row index}{Integer}
-  {The second coordinate of a load in a prepended job gives the row probed.}
-  {The prepended jobs visit columns beyond $c$.}
+  {The second coordinate of the load $(x,y)$ of a prepended job.}
+  {}
   {sec:4}
 \ReaderSymbol{sec:4}{e}
   {Vertical offset}{Zero or one}
-  {The menu offers loads $(x,e)$ in one block of columns.}
-  {The condition $l+e>0$ rules out a zero-load option.}
+  {The second coordinate, $0$ or $1$, of every option $(x,e)$ in the menu for a block, with $l+e>0$.}
+  {}
   {lem:row}
 \ReaderSymbol{sec:4}{j}
   {Vertical job count}{Nonnegative integer}
-  {Appending $j$ vertical unit jobs moves the tested row to $e+j$.}
-  {The reading is normalized by subtracting $j$.}
-  {eq:decode}
+  {The number of appended copies of the job $(0,1):1$, with $0\le j\le r-e$.}
+  {}
+  {lem:row}
 \ReaderSymbol{sec:4}{u}
   {Right endpoint}{Column index}
-  {The last menu column in the block is $u$.}
-  {Its reward is the largest in the block.}
+  {The last column of the block $[l,u]$.}
+  {}
   {lem:row}
 \ReaderSymbol{sec:4}{x}
   {Column index}{Integer}
-  {This coordinate counts the first resource used by the tested load.}
-  {In a block it ranges from $l$ to $u$.}
+  {The first coordinate of a load. In a block it runs over $l\le x\le u$.}
+  {}
   {lem:row}
 \ReaderSymbol{sec:4}{p_x}
   {Column reward}{Positive number}
-  {Rewards increase with the column and span less than one unit in a block.}
-  {The last successful column can therefore be decoded.}
-  {eq:decode}
+  {The reward of the option $(x,e)$ in the menu for one block. Rewards are positive and increase with $x$, and $p_u-p_l<1$. The fixed construction takes $p_x=1+(x-l)/q$.}
+  {}
+  {lem:row}
 \ReaderAlias{sec:4}{p_x}{p_l,p_u}
 \ReaderSymbol{sec:4}{n}
   {Number of blocks}{Positive integer}
-  {The fixed construction uses $n=\lceil(s+q-1)/(2q)\rceil$ blocks plus a column-zero list.}
-  {The last block can be shorter than $q$.}
+  {The number $n=\lceil(s+q-1)/(2q)\rceil$ of blocks in the fixed construction.}
+  {}
   {sec:4}
 \ReaderSymbol{sec:4}{c}
   {Last packed column}{Positive integer}
-  {The menu blocks end at $c=\min\{s,nq\}$.}
-  {Any columns beyond this cutoff are read by prepended jobs.}
+  {The last column covered by the blocks, $c=\min\{s,nq\}$.}
+  {}
   {sec:4}
 \ReaderSymbol{eq:probe}{l}
   {Optimal outside load}{Integer pair}
-  {Every outside optimum at capacity $B$ has this load.}
-  {With integer rewards the combined optimum reveals $V(B-l)$.}
+  {The load, an integer pair, of every outside optimum of $T$ at capacity $B$.}
+  {}
   {eq:probe}
 \ReaderSymbol{lem:row}{l}
   {Left endpoint}{Column index}
-  {The first column in the block is $l$.}
-  {If it is zero the vertical offset must be one.}
+  {The first column of the block $[l,u]$, with $l+e>0$.}
+  {}
   {lem:row}
 
 % Walk
@@ -377,52 +369,56 @@
 \ReaderUse{sec:walk}{sec:1}{F}
 \ReaderUse{sec:walk}{sec:3}{d}
 \ReaderUse{sec:walk}{sec:4}{e}
-\ReaderUse{sec:walk}{sec:4}{x}
 \ReaderUse{sec:walk}{lem:row}{l}
 \ReaderSymbol{sec:walk}{h}
-  {Vertical or horizontal progress}{Count}
-  {In the walk table $h$ counts unit jobs appended after successful comparisons.}
-  {In the final bound for a $w\times h$ rectangle the letter instead denotes the rectangle height.}
+  {Unit jobs in the walk}{Nonnegative integer}
+  {The number of unit jobs appended so far in a walk.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{w\times h}
   {Rectangle dimensions}{Pair of counts}
-  {The rectangle has width $w$ and height $h$.}
-  {A walk removes a row or a column per test and stops within $w+h-1$ tests.}
+  {A rectangle of loads with $w$ columns and $h$ rows. Here $h$ is not the number of unit jobs.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{w+h-1}
   {Walk length bound}{Number of comparisons}
-  {Each comparison removes one row or column until a dimension runs out.}
-  {At least one unit remains in the other dimension.}
+  {An upper bound for the number of tests in a walk on a nonempty rectangle with $w$ columns and $h$ rows.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{i}
   {Step index}{Integer}
-  {The initial diagonal uses index $i$ in $(d+i,i)$. In the failure argument $i<j$ indexes an earlier menu.}
-  {The two walks use different loads for that menu.}
+  {On the first list, the index of the diagonal load $(d+i,i)$, $0\le i\le s-d$. In the argument on old offers, the number of an earlier menu, $i<j$.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{p_x}
-  {Block reward}{Grid value}
-  {The menu pays $1+(x-l)/q$ in column $x$.}
-  {The offset is one in this construction.}
+  {Block reward}{Rational number}
+  {The reward $p_x=1+(x-l)/q$ of the option $(x,1)$ in the menu for the block that starts at column $l$.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{y}
   {Load height}{Integer}
-  {The second coordinate of a load counts vertical resource use.}
-  {The diagonal crossing partitions the unresolved heights.}
+  {The second coordinate of a load, $0\le y\le r$.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{t}
   {Last diagonal success}{Nonnegative integer}
-  {The last successful load on the diagonal is $(d+t,t)$.}
-  {This index is needed only if $F(d,0)=1$.}
+  {The largest index with $F(d+t,t)=1$. It is defined when $F(d,0)=1$.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{j}
   {Walk menu index}{Nonnegative integer}
-  {The walk starts at menu zero. Each failed test advances the index by one.}
-  {Within a nonempty walk $j\le t$.}
+  {The number of the newest menu in a walk. It starts at $0$ and increases by one after each failed test, and $j\le t$.}
+  {}
   {sec:walk}
 \ReaderSymbol{sec:walk}{n}
   {Square scale}{Positive integer}
-  {The final separation uses capacities $s=r=n^2$ and precision $q=2n$.}
-  {Three adaptive lists suffice while a fixed design needs at least $n/8$.}
+  {In the last paragraph, the integer with $s=r=n^2$ and $q=2n$.}
+  {}
+  {sec:walk}
+\ReaderSymbol{sec:walk}{x}
+  {Load width}{Integer}
+  {The first coordinate of a load, $0\le x\le s$.}
+  {}
   {sec:walk}
 
 % Endpoints
@@ -430,57 +426,61 @@
 \ReaderUse{sec:6}{sec:1}{r}
 \ReaderUse{sec:6}{sec:1}{B}
 \ReaderUse{sec:6}{sec:1}{V}
-\ReaderUse{sec:6}{sec:3}{m}
 \ReaderUse{sec:6}{sec:3}{L_m}
 \ReaderUse{sec:6}{sec:3}{g_T}
 \ReaderUse{sec:6}{sec:3}{e_1}
 \ReaderSymbol{sec:6}{i}
   {Column index}{Integer}
-  {The rational menu has one option per positive column, indexed from one to $s$.}
-  {The reward depends on this index.}
+  {A column index. The rational menu offers the load $(i,0)$ with reward $p_i$ for $1\le i\le s$.}
+  {}
   {sec:6}
 \ReaderUse{sec:6}{sec:4}{e}
 \ReaderUse{sec:6}{sec:1}{\rho}
 \ReaderSymbol{sec:6}{L_s}
-  {Full load diagonal}{Antichain}
-  {This is the diagonal $L_m$ at $m=s$.}
-  {A fitting list can serve at most one of its $s+1$ loads.}
+  {Full load diagonal}{Set of loads}
+  {The set $L_m$ for $m=s$, which consists of the $s+1$ loads with coordinate sum $s$.}
+  {}
   {sec:6}
 \ReaderSymbol{sec:6}{q}
   {Reward denominator}{Positive integer}
-  {The integer grid has $q=1$. For rational menus the construction chooses a sufficiently large denominator.}
-  {Rewards below one use a different grid with spacing $1/q$.}
+  {A positive integer. The case $q=1$ gives integer rewards. The rational menus take $q>s$, or $q>s/(1-\rho)$ when rewards below one are allowed.}
+  {}
   {sec:6}
 \ReaderSymbol{sec:6}{p_i}
   {Menu reward}{Rational number}
-  {The option for column $i$ receives reward $p_i$.}
-  {Above the unit floor use $1+i/q$. Below it use $1-(s+1-i)/q$.}
+  {The reward of the load $(i,0)$ in the rational menu, $1\le i\le s$. With rewards at least one it is $1+i/q$. With rewards at least $\rho<1$ it is $1-(s+1-i)/q$.}
+  {}
   {sec:6}
 \ReaderAlias{sec:6}{p_i}{p_1,p_s}
 \ReaderSymbol{sec:6}{\varepsilon}
   {Reward tolerance}{Positive number}
-  {The two-list construction can keep every reward between one and $1+\varepsilon$.}
-  {Choose the denominator large enough that $s/q\le\varepsilon$.}
+  {A prescribed positive number. Two fixed lists suffice even with all rewards in $[1,1+\varepsilon]$, if the integer $q$ satisfies $q>s$ and $q\ge s/\varepsilon$.}
+  {}
   {sec:6}
 \ReaderSymbol{sec:6}{l}
-  {First diagonal load}{Integer pair}
-  {A prefix must serve the target load on the chosen diagonal.}
-  {The argument treats fitting lists and single options separately.}
+  {Served load}{Integer pair}
+  {A load in $L_m$ that a prefix serves. With single options it is the load served first.}
+  {}
   {sec:6}
 \ReaderSymbol{sec:6}{u}
   {Second diagonal load}{Integer pair}
-  {This is a different load on the same diagonal as $l$.}
-  {For the single-option bound both loads fit together.}
+  {A load in $L_m$ different from $l$, served by a later prefix of the same list.}
+  {}
+  {sec:6}
+\ReaderSymbol{sec:6}{m}
+  {Diagonal index}{Positive integer}
+  {The coordinate sum of the loads in $L_m$. It is $s$ for fitting lists and $\lceil s/2\rceil$ for single options.}
+  {}
   {sec:6}
 \ReaderSymbol{proof-prop:columns}{i}
   {Column index}{Integer}
-  {For fitting lists use one list for each column $i$.}
-  {With displacement the smaller positive columns can instead be paired with larger ones.}
+  {A column index. For fitting lists $0\le i\le s$. With displacement, $1\le i\le\lfloor s/2\rfloor$ is the smaller column of a pair.}
+  {}
   {prop:columns}
 \ReaderSymbol{proof-prop:columns}{x}
   {Paired column}{Integer}
-  {Pair column $i$ with $x=s+1-i$.}
-  {Since $i+x>s$, the new job displaces every earlier job.}
+  {The larger column $x=s+1-i$ of the pair that contains column $i$.}
+  {}
   {prop:columns}
 
 % Reading count
@@ -489,23 +489,33 @@
 \ReaderUse{sec:7}{sec:1}{B}
 \ReaderUse{sec:7}{sec:1}{g_T}
 \ReaderUse{sec:7}{sec:1}{L}
-\ReaderSymbol{sec:7}{A_q}
-  {Adaptive list cost}{Worst-case minimum}
-  {Minimize the number of lists needed in the worst case over deterministic adaptive strategies.}
-  {The final question asks whether the upper bound can be reduced to $L+2$.}
-  {thm:precision}
 \ReaderSymbol{sec:7}{N}
   {Fixed reading count}{Positive integer}
-  {There are $(s+1)(r+1)-1$ loads other than the known full load.}
-  {The count includes the empty reading once, then one reading per append.}
+  {The number $N=(s+1)(r+1)-1$ of loads in $[0,B]$ other than $B$.}
+  {}
   {prop:queries}
 \ReaderSymbol{sec:7}{l}
   {Witness load}{Integer pair}
-  {One fixed prefix can witness at most one load with integer rewards.}
-  {This includes the empty prefix witnessing zero.}
+  {A load in $[0,B]$ other than $B$ for which a fixed design needs a witness.}
+  {}
   {prop:queries}
 \ReaderSymbol{sec:7}{H}
-  {Maximum completion value}{Known positive integer}
-  {The extension permits table entries between zero and $H$.}
-  {Scale every reward by $H$ to preserve the integer probe.}
+  {Bound on table values}{Positive integer}
+  {A known integer $H\ge1$. The values of the table are integers from $0$ to $H$, and $H$ need not occur.}
+  {}
   {rem:scale}
+\ReaderUse{sec:7}{sec:1}{A_q}
+
+\ReaderSymbol{sec:3}{\one}{Indicator}{Binary value}
+  {The value is one when the condition in braces holds and zero otherwise.}
+  {}{sec:3}
+\ReaderUse{sec:walk}{sec:3}{\one}
+
+\ReaderSymbol{paper-start}{O(1)}{Bounded error}{Uniform bound}
+  {An additive term bounded in absolute value by an absolute constant, uniformly over $1\le s\le r$ and $q\ge1$.}
+  {}{thm:precision}
+\ReaderSymbol{paper-start}{\Theta}{Order of growth}{Two-sided bound}
+  {The quantity lies between positive absolute constant multiples of the expression in parentheses, uniformly over $1\le s\le r$ and $q\ge1$.}
+  {}{thm:precision}
+\ReaderUse{sec:1}{paper-start}{O(1)}
+\ReaderUse{sec:1}{paper-start}{\Theta}

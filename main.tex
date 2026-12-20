@@ -12,6 +12,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\one}{\mathbf{1}}
+\input{reader-annotations}
 \title{When Adaptation Saves Lists in Two-Resource Allocation}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -35,7 +36,8 @@ search rules out a region of loads, limiting the effect of old offers
 on later readings.
 \end{abstract}
 
-\section{What a prefix tells us}
+\section{What a prefix tells us}\label{sec:1}
+\ReaderFocus{thm:precision}%
 
 A supplier can finish a task with any one of several combinations of
 two resources. We want to learn exactly which budgets suffice. We can
@@ -90,7 +92,7 @@ Let $q\ge1$ be an integer. Allow arbitrary menus with rewards
 $1+j/q$ for integers $j\ge0$. Denote the minimum adaptive and fixed
 costs by $A_q$ and $D_q$, respectively.
 
-\begin{theorem}\label{thm:precision}
+\begin{theorem}[Adaptive and fixed costs at reward precision \(1/q\)]\label{thm:precision}\uses{eq:reading, sec:1}
 Uniformly for $1\le s\le r$ and $q\ge1$,
 \[
  A_q=\frac{s}{q(q+1)}+O(1)=\Theta(1+s/q^2),
@@ -108,6 +110,7 @@ Then
 \]
 If $a+b>0$, then $q(a+b)D_q\ge(a+1)(b+1)-1$.
 \end{theorem}
+\ReaderPlate{3}%
 
 For $s=r=n^2$ and $q=n\ge2$, we get $A_q\le4$ and $D_q\ge n/4$.
 This gives the largest possible order of improvement, since
@@ -127,7 +130,7 @@ The bounds give $A_1=D_1=\lceil s/2\rceil+1$ and
 $A_q=D_q=2$ for $q\ge s-1$. We also isolate the effects of
 displacement, menus and the option to skip.
 
-\begin{theorem}\label{thm:lists}
+\begin{theorem}[Exact list counts for five job classes]\label{thm:lists}\uses{eq:reading, sec:1}
 For rewards freely chosen in each indicated range, the fixed
 and adaptive minima agree as shown below.
 A fitting list consists of single-option jobs whose total load fits in $B$.
@@ -187,6 +190,7 @@ partition and corner walk familiar from monotone array search
 using the optimum over all offers made on that list.
 
 \section{What fixed lists must cover}\label{sec:fixed}
+\ReaderPartOf{thm:precision}%
 
 For each $l\ne B$, consider the table $F$ that vanishes precisely
 on the strict upper set of $l$, and the table obtained by changing
@@ -234,7 +238,8 @@ The witness pairs depend on $l$. An adaptive strategy may separate
 them on different runs. To constrain a single run we need a different
 family of tables.
 
-\section{Forcing all the distinctions on one run}
+\section{Forcing all the distinctions on one run}\label{sec:3}
+\ReaderPartOf{thm:precision}%
 
 A lower bound for adaptive testing must account for the possibility
 that different tables lead to different lists. We choose a single
@@ -250,14 +255,14 @@ For each $l\in L_m$ the cell $B-l$ is minimal among the positive
 cells of $A$. Changing its value to zero gives an admissible table
 $A_l$ with the same empty reading.
 
-\begin{lemma}\label{lem:run}
+\begin{lemma}[Separating prefixes on a single run]\label{lem:run}\uses{eq:reading, sec:1, sec:3}
 On the run for $A$, for every $l\in L_m$ there is a prefix $T$
 such that
 \begin{equation}\label{eq:gap}
  1+g_T(l)>g_T(B),\qquad
  g_T(l)>g_T(u)\quad(u\in L_m,\ u\ne l).
 \end{equation}
-\end{lemma}
+\end{lemma}\uses{eq:reading}
 \begin{proof}
 If the answers for $A_l$ agreed at every prefix on this run, induction
 on the number of appends would give the same choices and the same
@@ -268,10 +273,10 @@ term on $A$. Compare it with the terms for $0$ and for $B-u$.
 
 Say that $T$ serves $l$ when it satisfies~\eqref{eq:gap}.
 
-\begin{lemma}\label{lem:axes}
+\begin{lemma}[Necessity of two lists]\label{lem:axes}\uses{sec:1}
 With rewards at least one, at least two lists are necessary even
 with menus and adaptive choices.
-\end{lemma}
+\end{lemma}\uses{lem:run}
 \begin{proof}
 Apply Lemma~\ref{lem:run} with $m=1$. Suppose one list serves the
 first unit vector $e_1$ at $T$ and $e_2$ at a later prefix $U$,
@@ -323,7 +328,8 @@ and the reward is at least
 This contradicts~\eqref{eq:gap} at $T_q$. The $m+1$ loads therefore
 require at least $\lceil(m+1)/q\rceil=L+1$ lists.
 
-\section{Packing columns into fixed lists}
+\section{Packing columns into fixed lists}\label{sec:4}
+\ReaderPartOf{thm:precision}%
 
 Write $z:w$ for an option of load $z$ and reward $w$.
 Suppose that the rewards are integers and all outside optima at
@@ -345,7 +351,7 @@ $1.3$ whether or not skipping the menu would allow success.
 The empty reading supplies the skip value in row zero. In later
 rows we will use a separate list to resolve this ambiguity.
 
-\begin{lemma}\label{lem:row}
+\begin{lemma}[Decoding a block of one row from one reading]\label{lem:row}\uses{eq:reading, sec:1, sec:4}
 Fix a block of columns $[l,u]$ and an offset $e\in\{0,1\}$ with
 $l+e>0$. Choose positive rewards $p_l<\cdots<p_u$ with $p_u-p_l<1$.
 Start a list with one menu offering $(x,e):p_x$ for $l\le x\le u$.
@@ -356,7 +362,7 @@ reading minus $j$ is
 \end{equation}
 It determines the block in row $e+j$. If $p_u<1$, it also
 determines $F(0,j)$.
-\end{lemma}
+\end{lemma}\uses{eq:reading}
 \begin{proof}
 For any menu choice, including a skip, all $j$ vertical jobs fit.
 Dropping even one costs the whole possible table gain. This gives
@@ -389,6 +395,9 @@ menu already weakly dominated skipping. This proves the fixed upper
 bound.
 
 \section{Following the boundary with adaptive lists}\label{sec:walk}
+\ReaderCites{arrays}%
+\ReaderPlate{1}%
+\ReaderPartOf{thm:precision}%
 
 We use the same $d$ as in~\eqref{eq:offset}. Once we reach column
 $d$, any $q+1$ distinct horizontal loads at least $d$ have sum
@@ -480,7 +489,7 @@ and the upper one $(t+1)\times(r-t)$. Thus the walks take at
 most $s-d$ and $r$ appends respectively. In all, at most
 $s+Lr+(s-d)+r$ appends on $L+3$ lists suffice, using rewards in
 $[1,2]$. Since fixed lists are also available to an adaptive
-strategy, this completes Theorem~\ref{thm:precision}.
+strategy, this completes Theorem~\ref{thm:precision}.\proves{thm:precision}\uses{sec:fixed, eq:reading, eq:witness, lem:axes, lem:run, eq:offset, eq:probe, lem:row}
 
 \paragraph{Two rewards suffice for a separation.}
 Take $s=r=n^2$ and $q=2n$. Then $q(q+1)/2>s$, so $d=L=0$.
@@ -489,7 +498,8 @@ most three lists, with at most two options per job and only the
 rewards $1$ and $1+1/(2n)$. Even with the entire reward grid
 and arbitrary menus, a fixed design needs at least $n/8$ lists.
 
-\section{Exact costs at the endpoints}
+\section{Exact costs at the endpoints}\label{sec:6}
+\ReaderPartOf{thm:lists}%
 
 In the opening example the following two lists recover the entire
 table.
@@ -503,11 +513,11 @@ The first list visits column zero. The second visits $(2,0),(2,1)$
 and then $(1,0),(1,1),(1,2)$. Only the full load $(2,2)$ is missing,
 and it would read the known value $V(0)$.
 
-\begin{proposition}\label{prop:columns}
+\begin{proposition}[Sufficient fixed lists with integer rewards]\label{prop:columns}\uses{sec:1}
 Fixed fitting lists suffice with $s+1$ lists. With displacement,
 $\lceil s/2\rceil+1$ fixed lists of single-option jobs with positive
 integer rewards suffice.
-\end{proposition}
+\end{proposition}\uses{eq:probe}
 \begin{proof}
 For fitting lists use one list per column $i=0,\ldots,s$.
 Start with $(i,0):1$ if $i>0$, then append $r$ copies of $(0,1):1$.
@@ -566,19 +576,19 @@ Lemma~\ref{lem:row} recovers every row with one list.
 The empty reading alone cannot distinguish the two tables that are
 positive precisely on the upper sets generated by $B$ and by
 $B-e_1$, respectively. This completes the proof of
-Theorem~\ref{thm:lists}.
+Theorem~\ref{thm:lists}.\proves{thm:lists}\uses{thm:precision, lem:run, lem:axes, lem:row, eq:probe, prop:columns, sec:fixed, sec:3}
 
-\section{How many readings?}
+\section{How many readings?}\label{sec:7}
 
 With integer rewards the constructions also minimize a second cost
 among fixed designs. Count the common empty reading once and each
 append once.
 
-\begin{proposition}\label{prop:queries}
+\begin{proposition}[Minimum number of readings for integer rewards]\label{prop:queries}\uses{thm:lists, prop:columns, sec:1}
 In both integer cases of Theorem~\ref{thm:lists}, a fixed design needs
 at least $N=(s+1)(r+1)-1$ readings. The designs of
 Proposition~\ref{prop:columns} attain this bound.
-\end{proposition}
+\end{proposition}\uses{eq:witness, prop:columns}
 \begin{proof}
 By~\eqref{eq:witness} and integrality, a witness for $l$ must
 have $g_T(l)=g_T(B)$. Two different loads cannot both have
@@ -588,7 +598,7 @@ for $l=0$. Conversely, each construction visits every
 load except $B$ once, with the empty prefix shared by all lists.
 \end{proof}
 
-\begin{remark}\label{rem:scale}
+\begin{remark}[Tables with bounded integer values]\label{rem:scale}\uses{thm:lists, prop:queries, prop:columns, eq:probe, sec:1}
 If the table takes integer values from $0$ to a known $H\ge1$,
 the two integer list counts and the fixed reading count are unchanged.
 The binary subclass gives the lower bounds. Multiply all rewards in
